@@ -1,204 +1,256 @@
-# Handwritten Letters Recognition Model 📝
+# Модель распознавания рукописных букв 📝
 
-A professional machine learning project for recognizing handwritten letters (A-Z) using neural networks with an interactive Streamlit web interface.
+Профессиональный проект машинного обучения для распознавания рукописных букв (A-Z) с использованием нейронных сетей и интерактивного веб-интерфейса на Streamlit.
 
-## 📋 Project Overview
+## 📋 Описание проекта
 
-This project implements a neural network model to recognize handwritten letters from the A-Z dataset. It provides a complete machine learning pipeline including data loading, model training, evaluation, and prediction capabilities through an intuitive web interface.
+Этот проект реализует нейронную сеть для распознавания рукописных букв из набора данных A-Z. Он предоставляет полный пайплайн машинного обучения, включая загрузку данных, обучение модели, оценку и предсказания через интуитивно понятный веб-интерфейс.
 
-### 🎯 Features
+### 🎯 Возможности
 
-- **Interactive Web Interface**: Built with Streamlit for easy experimentation
-- **Configurable Neural Network**: Customize architecture (layers, neurons, activation functions)
-- **Real-time Training**: Watch model training progress with live metrics
-- **Comprehensive Evaluation**: Confusion matrix, classification reports, and visualizations
-- **Custom Image Prediction**: Upload your own handwritten letters for prediction
-- **Dataset Exploration**: Visualize data distribution and sample images
-- **Professional Code Structure**: Modular, well-documented, and maintainable
+- **Интерактивный веб-интерфейс**: Построен на Streamlit для простого экспериментирования
+- **Настраиваемая нейронная сеть**: Кастомизация архитектуры (слои, нейроны, функции активации)
+- **Обучение в реальном времени**: Наблюдайте за прогрессом обучения модели с живыми метриками
+- **Комплексная оценка**: Матрица ошибок, отчеты классификации и визуализации
+- **Предсказание пользовательских изображений**: Загрузите свои собственные рукописные буквы для предсказания
+- **Исследование набора данных**: Визуализация распределения данных и примеров изображений
+- **Профессиональная структура кода**: Модульный, хорошо документированный и поддерживаемый код
 
-## 📊 Dataset
+## 📊 Набор данных
 
-The project uses the **A-Z Handwritten Letters Dataset** containing over 370,000 samples of handwritten letters (A-Z) in grayscale format.
+Проект использует **набор данных A-Z Handwritten Letters**, содержащий более 370 000 примеров рукописных букв (A-Z) в градациях серого.
 
-- **Format**: CSV file with 785 columns (1 label + 784 pixel values)
-- **Image Size**: 28×28 pixels
-- **Classes**: 26 letters (A-Z)
-- **Source**: Google Drive (automatically downloaded on first run)
+- **Формат**: CSV файл с 785 столбцами (1 метка + 784 значения пикселей)
+- **Размер изображения**: 28×28 пикселей
+- **Классы**: 26 букв (A-Z)
+- **Источник**: Google Drive (автоматически загружается при первом запуске)
 
-## 🏗️ Project Structure
+## 📈 Графики и визуализации
+
+Проект генерирует следующие графики во время работы:
+
+### 1. История обучения (Training History)
+
+Графики точности и потерь на протяжении обучения:
+
+- Точность на тренировочных и валидационных данных
+- Потери на тренировочных и валидационных данных
+
+### 2. Матрица ошибок (Confusion Matrix)
+
+Тепловая карта, показывающая:
+
+- Количество правильных и неправильных предсказаний для каждого класса
+- Среднюю точность распознавания по всем классам
+- Проблемные классы (буквы, которые часто путаются)
+
+### 3. Примеры предсказаний (Sample Predictions)
+
+Визуализация 10 случайных примеров с:
+
+- Исходным изображением
+- Истинной меткой (зеленый цвет - правильно, красный - неправильно)
+- Предсказанной меткой
+
+### 4. Распределение классов (Class Distribution)
+
+Гистограммы, показывающие распределение букв в:
+
+- Тренировочном наборе
+- Валидационном наборе
+- Тестовом наборе
+
+### 5. Сравнение точности (Accuracy Comparison)
+
+График сравнения точности разных конфигураций модели (при наличии)
+
+### Пример графика архитектуры модели:
+
+![Архитектура модели](model_plot.png)
+
+## 🏗️ Структура проекта
 
 ```
 handwritten_letters_recognition_model/
-├── app.py                          # Main Streamlit application
-├── src/                            # Source code
-│   ├── __init__.py                # Package initialization
-│   ├── config.py                  # Configuration constants
-│   ├── data_loader.py             # Data loading and preprocessing
-│   ├── model.py                   # Neural network model
-│   ├── visualization.py           # Visualization utilities
-│   └── predictor.py               # Prediction module
-├── requirements.txt               # Python dependencies
-├── README.md                      # Project documentation
-├── LICENSE                        # Apache 2.0 License
-├── CODE_OF_CONDUCT.md             # Community guidelines
-├── CONTRIBUTING.md                # Contribution guidelines
-├── RELEASE_NOTES.md               # Version history
-└── .gitignore                     # Git ignore file
+├── app.py                          # Основное Streamlit приложение
+├── src/                            # Исходный код
+│   ├── __init__.py                # Инициализация пакета
+│   ├── config.py                  # Конфигурационные константы
+│   ├── data_loader.py             # Загрузка и предобработка данных
+│   ├── model.py                   # Нейронная сеть
+│   ├── visualization.py           # Утилиты визуализации
+│   └── predictor.py               # Модуль предсказаний
+├── requirements.txt               # Python зависимости
+├── README.md                      # Документация проекта
+├── LICENSE                        # Лицензия Apache 2.0
+├── CODE_OF_CONDUCT.md             # Правила поведения сообщества
+├── CONTRIBUTING.md                # Руководство по внесению вклада
+├── RELEASE_NOTES.md               # История версий
+├── model_plot.png                 # График архитектуры модели
+└── .gitignore                     # Git ignore файл
 ```
 
-## 🚀 Quick Start
+## 🚀 Быстрый старт
 
-### Prerequisites
+### Предварительные требования
 
-- Python 3.8 or higher
-- pip package manager
+- Python 3.8 или выше
+- Менеджер пакетов pip
 
-### Installation
+### Установка
 
-1. **Clone the repository**:
+1. **Клонируйте репозиторий**:
+
    ```bash
    git clone https://github.com/GZGef/handwritten_letters_recognition_model.git
    cd handwritten_letters_recognition_model
    ```
 
-2. **Install dependencies**:
+2. **Установите зависимости**:
+
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the application**:
+3. **Запустите приложение**:
+
    ```bash
    streamlit run app.py
    ```
 
-4. **Open in browser**:
-   The application will open automatically in your default browser (usually at `http://localhost:8501`)
+4. **Откройте в браузере**:
+   Приложение откроется автоматически в вашем браузере (обычно по адресу `http://localhost:8501`)
 
-## 📖 Usage Guide
+## 📖 Руководство по использованию
 
-### Step 1: Load Data
-- Navigate to the "Load Data" page
-- Click "Download and Load Dataset"
-- Wait for the dataset to download and preprocess (first run may take a few minutes)
+### Шаг 1: Загрузка данных
 
-### Step 2: Build Model
-- Go to the "Build Model" page
-- Configure your neural network architecture:
-  - Number of hidden layers (1-5)
-  - Neurons per layer (16-512)
-- View the model summary
+- Перейдите на страницу "Load Data"
+- Нажмите "Download and Load Dataset"
+- Дождитесь загрузки и предобработки набора данных (первый запуск может занять несколько минут)
 
-### Step 3: Train Model
-- Navigate to "Train Model"
-- Set training parameters:
-  - Number of epochs (1-50)
-  - Batch size (32, 64, 128, 256, 512)
-- Click "Train Model" and watch the training progress
+### Шаг 2: Построение модели
 
-### Step 4: Evaluate
-- Go to "Evaluate" page
-- View comprehensive evaluation metrics:
-  - Training history plots
-  - Confusion matrix
-  - Classification report
-  - Sample predictions
-  - Class distribution
+- Перейдите на страницу "Build Model"
+- Настройте архитектуру нейронной сети:
+  - Количество скрытых слоев (1-5)
+  - Нейронов в слое (16-512)
+- Просмотрите сводку модели
 
-### Step 5: Predict
-- Navigate to "Predict"
-- Upload an image of a handwritten letter (PNG, JPG, JPEG)
-- Click "Predict" to see the result
+### Шаг 3: Обучение модели
 
-## 🔧 Configuration
+- Перейдите на страницу "Train Model"
+- Установите параметры обучения:
+  - Количество эпох (1-50)
+  - Размер батча (32, 64, 128, 256, 512)
+- Нажмите "Train Model" и наблюдайте за прогрессом обучения
 
-All configuration parameters are defined in `src/config.py`:
+### Шаг 4: Оценка
+
+- Перейдите на страницу "Evaluate"
+- Просмотрите комплексные метрики оценки:
+  - Графики истории обучения
+  - Матрица ошибок
+  - Отчет классификации
+  - Примеры предсказаний
+  - Распределение классов
+
+### Шаг 5: Предсказание
+
+- Перейдите на страницу "Predict"
+- Загрузите изображение рукописной буквы (PNG, JPG, JPEG)
+- Нажмите "Predict" для получения результата
+
+## 🔧 Конфигурация
+
+Все параметры конфигурации определены в `src/config.py`:
 
 ```python
-# Training configuration
+# Конфигурация обучения
 DEFAULT_EPOCHS = 10
 DEFAULT_BATCH_SIZE = 128
 LEARNING_RATE = 5e-4
 
-# Model configuration
-NUM_CLASSES = 26  # Letters A-Z
-INPUT_SHAPE = (784,)  # 28x28 flattened images
+# Конфигурация модели
+NUM_CLASSES = 26  # Буквы A-Z
+INPUT_SHAPE = (784,)  # 28x28 изображения в плоском виде
 IMAGE_SIZE = (28, 28)
 
-# Data split
+# Разделение данных
 TEST_SIZE = 0.2
 VALIDATION_SIZE = 0.25
 ```
 
-## 📦 Dependencies
+## 📦 Зависимости
 
-Key libraries used in this project:
+Ключевые библиотеки, используемые в проекте:
 
-- **Streamlit**: Web interface
-- **TensorFlow/Keras**: Deep learning framework
-- **NumPy**: Numerical operations
-- **Pandas**: Data manipulation
-- **Matplotlib/Seaborn**: Visualization
-- **Scikit-learn**: Machine learning utilities
-- **Pillow**: Image processing
-- **Gdown**: Google Drive downloads
+- **Streamlit**: Веб-интерфейс
+- **TensorFlow/Keras**: Фреймворк глубокого обучения
+- **NumPy**: Численные операции
+- **Pandas**: Обработка данных
+- **Matplotlib/Seaborn**: Визуализация
+- **Scikit-learn**: Утилиты машинного обучения
+- **Pillow**: Обработка изображений
+- **Gdown**: Загрузка с Google Drive
 
-## 🎓 Model Architecture
+## 🎓 Архитектура модели
 
-The neural network architecture is fully configurable:
+Архитектура нейронной сети полностью настраиваема:
 
-- **Input Layer**: 784 neurons (28×28 flattened image)
-- **Hidden Layers**: 1-5 layers with 16-512 neurons each
-- **Activation**: ReLU for hidden layers
-- **Output Layer**: 26 neurons with softmax activation
-- **Optimizer**: RMSprop (learning rate: 5e-4)
-- **Loss**: Categorical Crossentropy
-- **Metrics**: Accuracy
+- **Входной слой**: 784 нейрона (28×28 изображение в плоском виде)
+- **Скрытые слои**: 1-5 слоев с 16-512 нейронами каждый
+- **Активация**: ReLU для скрытых слоев
+- **Выходной слой**: 26 нейронов с активацией softmax
+- **Оптимизатор**: RMSprop (learning rate: 5e-4)
+- **Функция потерь**: Categorical Crossentropy
+- **Метрики**: Точность
 
-## 📈 Performance
+## 📈 Производительность
 
-Typical performance metrics (may vary based on architecture):
+Типичные метрики производительности (могут варьироваться в зависимости от архитектуры):
 
-- **Test Accuracy**: 85-95%
-- **Training Time**: 5-15 minutes (depending on hardware and configuration)
-- **Inference Time**: < 10ms per image
+- **Точность на тестовых данных**: 85-95%
+- **Время обучения**: 5-15 минут (зависит от оборудования и конфигурации)
+- **Время предсказания**: < 10 мс на изображение
 
-## 🤝 Contributing
+## 🤝 Внесение вклада
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Мы приветствуем вклад! Пожалуйста, ознакомьтесь с [CONTRIBUTING.md](CONTRIBUTING.md) для получения рекомендаций.
 
-### How to Contribute
+### Как внести вклад
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Форкните репозиторий
+2. Создайте ветку с новой функцией (`git checkout -b feature/amazing-feature`)
+3. Зафиксируйте изменения (`git commit -m 'Add amazing feature'`)
+4. Отправьте в ветку (`git push origin feature/amazing-feature`)
+5. Откройте Pull Request
 
-## 📜 License
+## 📜 Лицензия
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+Этот проект лицензирован по лицензии Apache License 2.0 - подробности см. в файле [LICENSE](LICENSE).
 
-## 🙏 Acknowledgments
+## 🙏 Благодарности
 
-- **Dataset**: A-Z Handwritten Letters Dataset
-- **Framework**: TensorFlow/Keras
-- **Interface**: Streamlit
-- **Author**: GZGef
+- **Набор данных**: A-Z Handwritten Letters Dataset
+- **Фреймворк**: TensorFlow/Keras
+- **Интерфейс**: Streamlit
+- **Автор**: GZGef
 
-## 📧 Contact
+## 📧 Контакты
 
-For questions or support, please open an issue on GitHub.
+Для вопросов или поддержки, пожалуйста, откройте issue на GitHub.
 
-## 🔗 Related Projects
+## 🔗 Связанные проекты
 
-- [TensorFlow](https://www.tensorflow.org/) - Deep learning framework
-- [Streamlit](https://streamlit.io/) - Fast data apps framework
-- [Scikit-learn](https://scikit-learn.org/) - Machine learning library
+- [TensorFlow](https://www.tensorflow.org/) - Фреймворк глубокого обучения
+- [Streamlit](https://streamlit.io/) - Фреймворк для быстрых данных приложений
+- [Scikit-learn](https://scikit-learn.org/) - Библиотека машинного обучения
 
-## 📝 Version History
+## 📝 История версий
 
-See [RELEASE_NOTES.md](RELEASE_NOTES.md) for version history and changelog.
+Смотрите [RELEASE_NOTES.md](RELEASE_NOTES.md) для истории версий и changelog.
 
 ---
 
-**Happy Coding!** 🚀
+**Счастливого кодирования!** 🚀

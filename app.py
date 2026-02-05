@@ -1,11 +1,11 @@
 """
-Streamlit application for handwritten letters recognition.
+Streamlit приложение для распознавания рукописных букв.
 
-This application provides an interactive interface for:
-1. Loading and exploring the A-Z handwritten letters dataset
-2. Training a neural network model
-3. Evaluating model performance
-4. Making predictions on custom images
+Это приложение предоставляет интерактивный интерфейс для:
+1. Загрузки и исследования набора данных A-Z рукописных букв
+2. Обучения нейронной сети
+3. Оценки производительности модели
+4. Предсказаний на пользовательских изображениях
 """
 
 import warnings
@@ -34,7 +34,7 @@ st.set_page_config(
 
 
 def initialize_session_state():
-    """Initialize session state variables."""
+    """Инициализация переменных сессии."""
     if 'word_dict' not in st.session_state:
         st.session_state.word_dict = WORD_DICT
     
@@ -52,87 +52,87 @@ def initialize_session_state():
 
 
 def load_and_preprocess_data():
-    """Load and preprocess the dataset."""
-    with st.spinner("Loading dataset..."):
+    """Загрузка и предобработка набора данных."""
+    with st.spinner("Загрузка набора данных..."):
         try:
             data_loader = DataLoader()
             dataset = data_loader.download_dataset()
             metadata = data_loader.preprocess_data(dataset)
             
-            # Store in session state
+            # Сохранение в состояние сессии
             st.session_state.data_metadata = metadata
             st.session_state.word_dict = metadata['word_dict']
             
-            st.success("Dataset loaded successfully!")
+            st.success("Набор данных успешно загружен!")
             st.info(data_loader.get_data_summary(metadata))
             
             return metadata
         except Exception as e:
-            st.error(f"Failed to load dataset: {e}")
+            st.error(f"Ошибка загрузки набора данных: {e}")
             return None
 
 
 def build_model_interface(input_shape: int):
-    """Build and display model configuration interface."""
-    st.sidebar.header("Model Architecture")
+    """Построение и отображение интерфейса конфигурации модели."""
+    st.sidebar.header("Архитектура модели")
     
-    # Number of hidden layers
+    # Количество скрытых слоев
     layer_number = st.sidebar.radio(
-        "Number of hidden layers",
+        "Количество скрытых слоев",
         [1, 2, 3, 4, 5],
         index=1
     )
     
-    # Layer configurations
+    # Конфигурация слоев
     layer_configs = []
     for i in range(layer_number):
         neurons = st.sidebar.slider(
-            f"Neurons in layer {i + 1}",
+            f"Нейронов в слое {i + 1}",
             min_value=16, max_value=512, value=64, step=4
         )
         layer_configs.append({'neurons': neurons, 'activation': 'relu'})
     
-    # Build model
+    # Построение модели
     model = LetterRecognitionModel(input_shape=input_shape)
     model.build_custom_model(layer_configs=layer_configs)
     
     st.session_state.model = model
     
-    # Display model summary
-    with st.expander("Model Architecture"):
+    # Отображение сводки модели
+    with st.expander("Архитектура модели"):
         st.text(model.get_model_summary())
     
     return model
 
 
 def train_model_interface():
-    """Train the model with user configuration."""
+    """Обучение модели с пользовательской конфигурацией."""
     if st.session_state.model is None or st.session_state.data_metadata is None:
-        st.error("Please load data and build a model first.")
+        st.error("Пожалуйста, сначала загрузите данные и постройте модель.")
         return
     
-    st.sidebar.header("Training Configuration")
+    st.sidebar.header("Конфигурация обучения")
     
-    # Training parameters
+    # Параметры обучения
     epochs = st.sidebar.slider(
-        "Number of epochs",
+        "Количество эпох",
         min_value=1, max_value=50, value=DEFAULT_EPOCHS
     )
     
     batch_size = st.sidebar.selectbox(
-        "Batch size",
+        "Размер батча",
         options=[32, 64, 128, 256, 512],
         index=2
     )
     
-    # Train button
-    if st.button("🚀 Train Model", type="primary"):
-        with st.spinner("Training model..."):
+    # Кнопка обучения
+    if st.button("🚀 Обучить модель", type="primary"):
+        with st.spinner("Обучение модели..."):
             try:
                 metadata = st.session_state.data_metadata
                 model = st.session_state.model
                 
-                # Train the model
+                # Обучение модели
                 history = model.train(
                     x_train=metadata['x_train'],
                     y_train=metadata['y_train'],
@@ -144,64 +144,64 @@ def train_model_interface():
                     verbose=1
                 )
                 
-                # Store results
+                # Сохранение результатов
                 st.session_state.history = history
                 st.session_state.trained = True
                 
-                st.success("✅ Model training completed!")
+                st.success("✅ Обучение модели завершено!")
                 
-                # Evaluate on test set
+                # Оценка на тестовом наборе
                 test_loss, test_acc = model.evaluate(
                     metadata['x_test'],
                     metadata['y_test']
                 )
                 
-                st.write(f"**Test Accuracy:** {test_acc:.4f}")
-                st.write(f"**Test Loss:** {test_loss:.4f}")
+                st.write(f"**Точность на тестовых данных:** {test_acc:.4f}")
+                st.write(f"**Потери на тестовых данных:** {test_loss:.4f}")
                 
             except Exception as e:
-                st.error(f"Training failed: {e}")
+                st.error(f"Ошибка обучения: {e}")
 
 
 def evaluate_model_interface():
-    """Evaluate the trained model."""
+    """Оценка обученной модели."""
     if not st.session_state.trained:
-        st.info("Train the model first to evaluate it.")
+        st.info("Сначала обучите модель для оценки.")
         return
     
     metadata = st.session_state.data_metadata
     model = st.session_state.model
     
-    st.header("📊 Model Evaluation")
+    st.header("📊 Оценка модели")
     
-    # Make predictions
-    with st.spinner("Evaluating model..."):
+    # Получение предсказаний
+    with st.spinner("Оценка модели..."):
         predictions = model.predict(metadata['x_test'])
         y_pred = np.argmax(predictions, axis=1)
         y_test_labels = np.argmax(metadata['y_test'], axis=1)
     
-    # Visualization
+    # Визуализация
     visualizer = Visualizer()
     
-    # Training history
+    # История обучения
     if st.session_state.history:
-        st.subheader("Training History")
+        st.subheader("История обучения")
         visualizer.plot_training_history(st.session_state.history)
     
-    # Confusion matrix
-    st.subheader("Confusion Matrix")
+    # Матрица ошибок
+    st.subheader("Матрица ошибок")
     avg_accuracy = visualizer.plot_confusion_matrix(
         y_test_labels,
         y_pred,
         [WORD_DICT[i] for i in range(26)]
     )
     
-    # Classification report
-    with st.expander("Classification Report"):
+    # Отчет классификации
+    with st.expander("Отчет классификации"):
         visualizer.print_classification_report(y_test_labels, y_pred)
     
-    # Sample predictions
-    st.subheader("Sample Predictions")
+    # Примеры предсказаний
+    st.subheader("Примеры предсказаний")
     visualizer.plot_prediction_samples(
         metadata['x_test'],
         y_test_labels,
@@ -210,8 +210,8 @@ def evaluate_model_interface():
         num_samples=10
     )
     
-    # Class distribution
-    st.subheader("Class Distribution")
+    # Распределение классов
+    st.subheader("Распределение классов")
     visualizer.plot_class_distribution(
         metadata['y_train_raw'],
         metadata['y_val_raw'],
@@ -220,28 +220,28 @@ def evaluate_model_interface():
 
 
 def predict_interface():
-    """Interface for making predictions on custom images."""
+    """Интерфейс для предсказаний на пользовательских изображениях."""
     if st.session_state.model is None:
-        st.info("Please load and train a model first.")
+        st.info("Пожалуйста, сначала загрузите и обучите модель.")
         return
     
-    st.header("🔮 Make Prediction")
+    st.header("🔮 Сделать предсказание")
     
-    # File uploader
+    # Загрузчик файлов
     uploaded_file = st.file_uploader(
-        "Upload an image of a handwritten letter",
+        "Загрузите изображение рукописной буквы",
         type=["png", "jpg", "jpeg"],
-        help="Upload a clear image of a handwritten letter (A-Z)"
+        help="Загрузите четкое изображение рукописной буквы (A-Z)"
     )
     
     if uploaded_file is not None:
-        # Display uploaded image
+        # Отображение загруженного изображения
         image = Image.open(io.BytesIO(uploaded_file.read()))
-        st.image(image, caption="Uploaded Image", width=150)
+        st.image(image, caption="Загруженное изображение", width=150)
         
-        # Make prediction
-        if st.button("Predict", type="primary"):
-            with st.spinner("Predicting..."):
+        # Сделать предсказание
+        if st.button("Предсказать", type="primary"):
+            with st.spinner("Предсказание..."):
                 try:
                     predictor = Predictor(st.session_state.model)
                     predicted_letter, confidence, probabilities = predictor.predict_from_file(
@@ -249,101 +249,101 @@ def predict_interface():
                         uploaded_file.name
                     )
                     
-                    # Display results
-                    st.success(f"**Predicted Letter:** {predicted_letter}")
-                    st.write(f"**Confidence:** {confidence:.2%}")
+                    # Отображение результатов
+                    st.success(f"**Предсказанная буква:** {predicted_letter}")
+                    st.write(f"**Уверенность:** {confidence:.2%}")
                     
-                    # Show top predictions
+                    # Показать топ предсказаний
                     details = predictor.get_prediction_details(probabilities, top_k=5)
                     st.text(details)
                     
                 except Exception as e:
-                    st.error(f"Prediction failed: {e}")
+                    st.error(f"Ошибка предсказания: {e}")
 
 
 def main():
-    """Main application function."""
-    # Initialize session state
+    """Основная функция приложения."""
+    # Инициализация состояния сессии
     initialize_session_state()
     
-    # Title and description
-    st.title("📝 Handwritten Letters Recognition")
+    # Заголовок и описание
+    st.title("📝 Распознавание рукописных букв")
     st.write(
         """
-        This application helps you recognize handwritten letters (A-Z) using neural networks.
-        You can:
-        - Load and explore the dataset
-        - Train a custom neural network model
-        - Evaluate model performance
-        - Make predictions on your own images
+        Это приложение помогает распознавать рукописные буквы (A-Z) с помощью нейронных сетей.
+        Вы можете:
+        - Загрузить и изучить набор данных
+        - Обучить пользовательскую нейронную сеть
+        - Оценить производительность модели
+        - Сделать предсказания на своих изображениях
         """
     )
     
-    # Sidebar navigation
-    st.sidebar.title("Navigation")
+    # Навигация в сайдбаре
+    st.sidebar.title("Навигация")
     page = st.sidebar.radio(
-        "Go to",
-        ["Home", "Load Data", "Build Model", "Train Model", "Evaluate", "Predict"],
+        "Перейти к",
+        ["Главная", "Загрузить данные", "Построить модель", "Обучить модель", "Оценить", "Предсказать"],
         index=0
     )
     
-    # Page routing
-    if page == "Home":
-        st.header("Welcome!")
+    # Маршрутизация страниц
+    if page == "Главная":
+        st.header("Добро пожаловать!")
         st.write(
             """
-            This is a machine learning project for recognizing handwritten letters (A-Z).
+            Это проект машинного обучения для распознавания рукописных букв (A-Z).
             
-            **Dataset:** A-Z Handwritten Letters Dataset (370,000+ samples)
+            **Набор данных:** A-Z Handwritten Letters Dataset (370,000+ примеров)
             
-            **Model:** Neural network with configurable architecture
+            **Модель:** Нейронная сеть с настраиваемой архитектурой
             
-            **Features:**
-            - Interactive model training
-            - Real-time visualization
-            - Custom image prediction
-            - Detailed evaluation metrics
+            **Возможности:**
+            - Интерактивное обучение модели
+            - Визуализация в реальном времени
+            - Предсказание пользовательских изображений
+            - Детальные метрики оценки
             
-            **Getting Started:**
-            1. Click 'Load Data' to download and preprocess the dataset
-            2. Click 'Build Model' to configure your neural network
-            3. Click 'Train Model' to train the network
-            4. Click 'Evaluate' to see performance metrics
-            5. Click 'Predict' to test on your own images
+            **Начало работы:**
+            1. Нажмите 'Загрузить данные' для загрузки и предобработки набора данных
+            2. Нажмите 'Построить модель' для настройки архитектуры нейронной сети
+            3. Нажмите 'Обучить модель' для обучения сети
+            4. Нажмите 'Оценить' для просмотра метрик производительности
+            5. Нажмите 'Предсказать' для тестирования на своих изображениях
             """
         )
         
-        # Display sample information
+        # Отображение примерной информации
         st.info(
             """
-            **Note:** This project uses TensorFlow/Keras for model training and Streamlit for the web interface.
-            The first run may take some time to download the dataset (~100MB).
+            **Примечание:** Этот проект использует TensorFlow/Keras для обучения модели и Streamlit для веб-интерфейса.
+            Первый запуск может занять некоторое время для загрузки набора данных (~100MB).
             """
         )
     
-    elif page == "Load Data":
-        st.header("Load Dataset")
-        if st.button("Download and Load Dataset"):
+    elif page == "Загрузить данные":
+        st.header("Загрузить набор данных")
+        if st.button("Загрузить и предобработать набор данных"):
             load_and_preprocess_data()
     
-    elif page == "Build Model":
-        st.header("Build Model")
+    elif page == "Построить модель":
+        st.header("Построить модель")
         if st.session_state.data_metadata is None:
-            st.info("Please load the dataset first.")
+            st.info("Пожалуйста, сначала загрузите набор данных.")
         else:
             input_shape = st.session_state.data_metadata['input_shape']
             build_model_interface(input_shape)
     
-    elif page == "Train Model":
-        st.header("Train Model")
+    elif page == "Обучить модель":
+        st.header("Обучить модель")
         train_model_interface()
     
-    elif page == "Evaluate":
-        st.header("Evaluate Model")
+    elif page == "Оценить":
+        st.header("Оценить модель")
         evaluate_model_interface()
     
-    elif page == "Predict":
-        st.header("Predict")
+    elif page == "Предсказать":
+        st.header("Предсказать")
         predict_interface()
 
 

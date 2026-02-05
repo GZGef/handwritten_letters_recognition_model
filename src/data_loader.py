@@ -1,5 +1,5 @@
 """
-Data loading and preprocessing module for handwritten letters dataset.
+Модуль загрузки и предобработки данных для набора данных рукописных букв.
 """
 
 import numpy as np
@@ -21,46 +21,46 @@ from src.config import (
 
 
 class DataLoader:
-    """Handles loading and preprocessing of handwritten letters dataset."""
+    """Обрабатывает загрузку и предобработку набора данных рукописных букв."""
 
     def __init__(self):
-        """Initialize the data loader with random seed for reproducibility."""
+        """Инициализация загрузчика данных со случайным семем для воспроизводимости."""
         np.random.seed(RANDOM_SEED)
 
     def download_dataset(self) -> np.ndarray:
         """
-        Download dataset from Google Drive.
+        Загрузка набора данных с Google Drive.
 
         Returns:
-            np.ndarray: Loaded dataset as numpy array.
+            np.ndarray: Загруженный набор данных в формате numpy array.
         """
-        print("Downloading dataset...")
+        print("Загрузка набора данных...")
         try:
-            # Download using gdown
+            # Загрузка с использованием gdown
             gdown.download(DOWNLOAD_URL, quiet=False)
             
-            # Load the dataset
+            # Загрузка набора данных
             dataset = np.loadtxt(DOWNLOAD_URL, delimiter=',')
-            print(f"Dataset loaded successfully: {dataset.shape}")
+            print(f"Набор данных успешно загружен: {dataset.shape}")
             return dataset
         except Exception as e:
-            raise RuntimeError(f"Failed to download dataset: {e}")
+            raise RuntimeError(f"Ошибка загрузки набора данных: {e}")
 
     def preprocess_data(self, dataset: np.ndarray) -> Dict[str, Any]:
         """
-        Preprocess the dataset for training.
+        Предобработка набора данных для обучения.
 
         Args:
-            dataset: Raw dataset from CSV.
+            dataset: Исходный набор данных в формате CSV.
 
         Returns:
-            Dict containing preprocessed data and metadata.
+            Dict: Словарь с предобработанными данными и метаданными.
         """
-        # Extract features and labels
-        X = dataset[:, 1:785]  # Pixel values (784 columns)
-        Y = dataset[:, 0]      # Labels (first column)
+        # Извлечение признаков и меток
+        X = dataset[:, 1:785]  # Значения пикселей (784 столбца)
+        Y = dataset[:, 0]      # Метки (первый столбец)
 
-        # Split data: train + validation, test
+        # Разделение данных: train + validation, test
         x_temp, x_test, y_temp, y_test = train_test_split(
             X, Y,
             test_size=TEST_SIZE,
@@ -68,7 +68,7 @@ class DataLoader:
             random_state=RANDOM_SEED
         )
 
-        # Split train + validation into train and validation
+        # Разделение train + validation на train и validation
         x_train, x_val, y_train, y_val = train_test_split(
             x_temp, y_temp,
             test_size=VALIDATION_SIZE,
@@ -76,22 +76,22 @@ class DataLoader:
             random_state=RANDOM_SEED
         )
 
-        # Normalize pixel values to [0, 1]
+        # Нормализация значений пикселей в диапазон [0, 1]
         x_train = x_train.astype('float32') / 255.0
         x_val = x_val.astype('float32') / 255.0
         x_test = x_test.astype('float32') / 255.0
 
-        # Convert labels to float32
+        # Преобразование меток в float32
         y_train = y_train.astype('float32')
         y_val = y_val.astype('float32')
         y_test = y_test.astype('float32')
 
-        # One-hot encode labels
+        # One-hot кодирование меток
         y_train_encoded = self._one_hot_encode(y_train)
         y_val_encoded = self._one_hot_encode(y_val)
         y_test_encoded = self._one_hot_encode(y_test)
 
-        # Compute class weights for balanced training
+        # Вычисление весов классов для сбалансированного обучения
         class_weights = compute_class_weight(
             class_weight='balanced',
             classes=np.unique(y_train),
@@ -99,7 +99,7 @@ class DataLoader:
         )
         class_weights_dict = dict(zip(np.unique(y_train), class_weights))
 
-        # Prepare metadata
+        # Подготовка метаданных
         metadata = {
             'x_train': x_train,
             'x_val': x_val,
@@ -123,21 +123,21 @@ class DataLoader:
 
     def _one_hot_encode(self, labels: np.ndarray) -> np.ndarray:
         """
-        One-hot encode labels.
+        One-hot кодирование меток.
 
         Args:
-            labels: Array of class labels.
+            labels: Массив меток классов.
 
         Returns:
-            np.ndarray: One-hot encoded labels.
+            np.ndarray: One-hot закодированные метки.
         """
-        # Create one-hot encoder
+        # Создание one-hot кодировщика
         encoder = OneHotEncoder(sparse_output=False, categories=[list(range(NUM_CLASSES))])
         
-        # Reshape labels for encoder
+        # Изменение формы меток для кодировщика
         labels_reshaped = labels.reshape(-1, 1)
         
-        # Fit and transform
+        # Подгонка и преобразование
         encoder.fit(labels_reshaped)
         encoded = encoder.transform(labels_reshaped)
         
@@ -145,23 +145,23 @@ class DataLoader:
 
     def get_data_summary(self, metadata: Dict[str, Any]) -> str:
         """
-        Get summary of the dataset.
+        Получение сводки набора данных.
 
         Args:
-            metadata: Preprocessed data metadata.
+            metadata: Метаданные предобработанных данных.
 
         Returns:
-            str: Formatted summary string.
+            str: Форматированная строка сводки.
         """
         summary = f"""
-        Dataset Summary
-        ===============
-        Total samples: {metadata['train_size'] + metadata['val_size'] + metadata['test_size']}
-        Training samples: {metadata['train_size']}
-        Validation samples: {metadata['val_size']}
-        Test samples: {metadata['test_size']}
-        Number of classes: {metadata['num_classes']}
-        Input features: {metadata['input_shape']}
-        Class distribution: Balanced (using class weights)
+        Сводка набора данных
+        ====================
+        Всего примеров: {metadata['train_size'] + metadata['val_size'] + metadata['test_size']}
+        Тренировочных примеров: {metadata['train_size']}
+        Валидационных примеров: {metadata['val_size']}
+        Тестовых примеров: {metadata['test_size']}
+        Количество классов: {metadata['num_classes']}
+        Входных признаков: {metadata['input_shape']}
+        Распределение классов: Сбалансировано (с использованием весов классов)
         """
         return summary

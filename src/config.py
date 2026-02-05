@@ -1,31 +1,31 @@
 """
-Configuration module for handwritten letters recognition model.
+Конфигурационный модуль для модели распознавания рукописных букв.
 """
 
 import os
 
-# Dataset configuration
+# Конфигурация набора данных
 DATASET_ID = "1F2BSo9VarkOo_ahkKfeS4KiGYN7QRYAZ"
 DOWNLOAD_URL = f"https://drive.google.com/uc?id={DATASET_ID}"
 
-# Model configuration
-NUM_CLASSES = 26  # Letters A-Z
-INPUT_SHAPE = (784,)  # 28x28 flattened images
+# Конфигурация модели
+NUM_CLASSES = 26  # Буквы A-Z
+INPUT_SHAPE = (784,)  # 28x28 изображения в плоском виде
 IMAGE_SIZE = (28, 28)
 
-# Training configuration
+# Конфигурация обучения
 DEFAULT_EPOCHS = 10
 DEFAULT_BATCH_SIZE = 128
 LEARNING_RATE = 5e-4
 
-# Data split configuration
+# Конфигурация разделения данных
 TEST_SIZE = 0.2
 VALIDATION_SIZE = 0.25
 
-# Random seed for reproducibility
+# Случайное семя для воспроизводимости
 RANDOM_SEED = 42
 
-# Word dictionary mapping
+# Словарь соответствия букв
 WORD_DICT = {
     0: 'A', 1: 'B', 2: 'C', 3: 'D', 4: 'E', 5: 'F',
     6: 'G', 7: 'H', 8: 'I', 9: 'J', 10: 'K', 11: 'L',
@@ -34,8 +34,8 @@ WORD_DICT = {
     24: 'Y', 25: 'Z'
 }
 
-# Supported image formats for prediction
+# Поддерживаемые форматы изображений для предсказания
 SUPPORTED_IMAGE_FORMATS = ["png", "jpg", "jpeg"]
 
-# Environment variables
+# Переменные окружения
 os.environ["KERAS_BACKEND"] = "tensorflow"

@@ -1,9 +1,9 @@
 """
-Handwritten Letters Recognition Model
-=====================================
+Распознавание рукописных букв
+==============================
 
-A machine learning project for recognizing handwritten letters (A-Z)
-using neural networks with an interactive Streamlit interface.
+Проект машинного обучения для распознавания рукописных букв (A-Z)
+с использованием нейронных сетей и интерактивного интерфейса Streamlit.
 """
 
 __version__ = "1.0.0"

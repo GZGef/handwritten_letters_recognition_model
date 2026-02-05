@@ -1,5 +1,5 @@
 """
-Neural network model for handwritten letters recognition.
+Нейронная сеть для распознавания рукописных букв.
 """
 
 import numpy as np
@@ -18,15 +18,15 @@ from src.config import (
 
 
 class LetterRecognitionModel:
-    """Neural network model for handwritten letters recognition."""
+    """Нейронная сеть для распознавания рукописных букв."""
 
     def __init__(self, input_shape: int, num_classes: int = NUM_CLASSES):
         """
-        Initialize the model.
+        Инициализация модели.
 
         Args:
-            input_shape: Number of input features (784 for 28x28 images).
-            num_classes: Number of output classes (26 for A-Z).
+            input_shape: Количество входных признаков (784 для 28x28 изображений).
+            num_classes: Количество выходных классов (26 для A-Z).
         """
         self.input_shape = input_shape
         self.num_classes = num_classes
@@ -42,32 +42,32 @@ class LetterRecognitionModel:
         output_activation: str = 'softmax'
     ) -> Model:
         """
-        Build a neural network model with configurable architecture.
+        Построение нейронной сети с настраиваемой архитектурой.
 
         Args:
-            hidden_layers: Number of hidden layers.
-            neurons_per_layer: Number of neurons in each hidden layer.
-            activation: Activation function for hidden layers.
-            output_activation: Activation function for output layer.
+            hidden_layers: Количество скрытых слоев.
+            neurons_per_layer: Количество нейронов в каждом скрытом слое.
+            activation: Функция активации для скрытых слоев.
+            output_activation: Функция активации для выходного слоя.
 
         Returns:
-            Compiled Keras model.
+            Скомпилированная модель Keras.
         """
-        # Input layer
+        # Входной слой
         input_layer = Input(shape=(self.input_shape,))
         x = input_layer
 
-        # Hidden layers
+        # Скрытые слои
         for i in range(hidden_layers):
             x = Dense(neurons_per_layer, activation=activation, name=f'hidden_layer_{i+1}')(x)
 
-        # Output layer
+        # Выходной слой
         output_layer = Dense(self.num_classes, activation=output_activation, name='output_layer')(x)
 
-        # Create model
+        # Создание модели
         self.model = Model(input_layer, output_layer)
 
-        # Compile model
+        # Компиляция модели
         self.model.compile(
             optimizer=RMSprop(learning_rate=LEARNING_RATE),
             loss=CategoricalCrossentropy(),
@@ -83,15 +83,15 @@ class LetterRecognitionModel:
         learning_rate: float = LEARNING_RATE
     ) -> Model:
         """
-        Build a custom neural network with specified layer configurations.
+        Построение пользовательской нейронной сети с заданными конфигурациями слоев.
 
         Args:
-            layer_configs: List of dictionaries with 'neurons' and 'activation' keys.
-            optimizer: Optimizer name ('rmsprop' or 'adam').
-            learning_rate: Learning rate for optimizer.
+            layer_configs: Список словарей с ключами 'neurons' и 'activation'.
+            optimizer: Имя оптимизатора ('rmsprop' или 'adam').
+            learning_rate: Скорость обучения для оптимизатора.
 
         Returns:
-            Compiled Keras model.
+            Скомпилированная модель Keras.
         """
         input_layer = Input(shape=(self.input_shape,))
         x = input_layer
@@ -106,7 +106,7 @@ class LetterRecognitionModel:
         output_layer = Dense(self.num_classes, activation='softmax', name='output_layer')(x)
         self.model = Model(input_layer, output_layer)
 
-        # Select optimizer
+        # Выбор оптимизатора
         if optimizer.lower() == 'adam':
             opt = Adam(learning_rate=learning_rate)
         else:
@@ -133,26 +133,26 @@ class LetterRecognitionModel:
         verbose: int = 1
     ) -> Any:
         """
-        Train the model.
+        Обучение модели.
 
         Args:
-            x_train: Training features.
-            y_train: Training labels (one-hot encoded).
-            x_val: Validation features.
-            y_val: Validation labels (one-hot encoded).
-            epochs: Number of training epochs.
-            batch_size: Batch size for training.
-            class_weights: Dictionary of class weights for imbalanced data.
-            callbacks: List of Keras callbacks.
-            verbose: Verbosity level.
+            x_train: Тренировочные признаки.
+            y_train: Тренировочные метки (one-hot закодированные).
+            x_val: Валидационные признаки.
+            y_val: Валидационные метки (one-hot закодированные).
+            epochs: Количество эпох обучения.
+            batch_size: Размер батча для обучения.
+            class_weights: Словарь весов классов для несбалансированных данных.
+            callbacks: Список колбэков Keras.
+            verbose: Уровень детализации.
 
         Returns:
-            Training history object.
+            Объект истории обучения.
         """
         if self.model is None:
-            raise ValueError("Model not built. Call build_model() first.")
+            raise ValueError("Модель не построена. Сначала вызовите build_model().")
 
-        # Default callbacks if none provided
+        # Колбэки по умолчанию, если не предоставлены
         if callbacks is None:
             callbacks = [
                 EarlyStopping(
@@ -177,58 +177,58 @@ class LetterRecognitionModel:
 
     def evaluate(self, x_test: np.ndarray, y_test: np.ndarray) -> Tuple[float, float]:
         """
-        Evaluate the model on test data.
+        Оценка модели на тестовых данных.
 
         Args:
-            x_test: Test features.
-            y_test: Test labels (one-hot encoded).
+            x_test: Тестовые признаки.
+            y_test: Тестовые метки (one-hot закодированные).
 
         Returns:
-            Tuple of (loss, accuracy).
+            Кортеж из (loss, accuracy).
         """
         if self.model is None:
-            raise ValueError("Model not built. Call build_model() first.")
+            raise ValueError("Модель не построена. Сначала вызовите build_model().")
 
         loss, accuracy = self.model.evaluate(x_test, y_test, verbose=0)
         return loss, accuracy
 
     def predict(self, x: np.ndarray) -> np.ndarray:
         """
-        Make predictions on input data.
+        Получение предсказаний на входных данных.
 
         Args:
-            x: Input features.
+            x: Входные признаки.
 
         Returns:
-            Predicted class probabilities.
+            Вероятности классов.
         """
         if self.model is None:
-            raise ValueError("Model not built. Call build_model() first.")
+            raise ValueError("Модель не построена. Сначала вызовите build_model().")
 
         return self.model.predict(x, verbose=0)
 
     def predict_class(self, x: np.ndarray) -> int:
         """
-        Predict class label for a single sample.
+        Предсказание метки класса для одного примера.
 
         Args:
-            x: Single input sample.
+            x: Один входной пример.
 
         Returns:
-            Predicted class index.
+            Индекс предсказанного класса.
         """
         predictions = self.predict(x)
         return np.argmax(predictions, axis=1)[0]
 
     def get_model_summary(self) -> str:
         """
-        Get model architecture summary.
+        Получение сводки архитектуры модели.
 
         Returns:
-            Model summary as string.
+            Строка со сводкой модели.
         """
         if self.model is None:
-            return "Model not built yet."
+            return "Модель не построена."
 
         string_list = []
         self.model.summary(print_fn=lambda x: string_list.append(x))
@@ -236,24 +236,24 @@ class LetterRecognitionModel:
 
     def save_model(self, filepath: str) -> None:
         """
-        Save the trained model.
+        Сохранение обученной модели.
 
         Args:
-            filepath: Path to save the model.
+            filepath: Путь для сохранения модели.
         """
         if self.model is None:
-            raise ValueError("Model not built. Call build_model() first.")
+            raise ValueError("Модель не построена. Сначала вызовите build_model().")
 
         self.model.save(filepath)
-        print(f"Model saved to {filepath}")
+        print(f"Модель сохранена в {filepath}")
 
     def load_model(self, filepath: str) -> None:
         """
-        Load a trained model.
+        Загрузка обученной модели.
 
         Args:
-            filepath: Path to the saved model.
+            filepath: Путь к сохраненной модели.
         """
         from keras.models import load_model as keras_load_model
         self.model = keras_load_model(filepath)
-        print(f"Model loaded from {filepath}")
+        print(f"Модель загружена из {filepath}")

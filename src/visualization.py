@@ -1,5 +1,5 @@
 """
-Visualization utilities for model training and evaluation.
+Утилиты визуализации для обучения и оценки модели.
 """
 
 import numpy as np
@@ -13,37 +13,37 @@ from src.config import WORD_DICT
 
 
 class Visualizer:
-    """Handles visualization of model training and evaluation results."""
+    """Обрабатывает визуализацию результатов обучения и оценки модели."""
 
     def __init__(self):
-        """Initialize the visualizer."""
+        """Инициализация визуализатора."""
         sns.set_style("whitegrid")
 
     def plot_training_history(self, history: Any, figsize: tuple = (12, 5)) -> None:
         """
-        Plot training history (accuracy and loss).
+        Построение графиков истории обучения (точность и потери).
 
         Args:
-            history: Keras history object.
-            figsize: Figure size (width, height).
+            history: Объект истории Keras.
+            figsize: Размер фигуры (ширина, высота).
         """
         fig, axes = plt.subplots(1, 2, figsize=figsize)
 
-        # Accuracy plot
-        axes[0].plot(history.history['accuracy'], label='Training', linewidth=2)
-        axes[0].plot(history.history['val_accuracy'], label='Validation', linewidth=2)
-        axes[0].set_title('Training Accuracy', fontsize=14, fontweight='bold')
-        axes[0].set_xlabel('Epochs', fontsize=12)
-        axes[0].set_ylabel('Accuracy', fontsize=12)
+        # График точности
+        axes[0].plot(history.history['accuracy'], label='Тренировка', linewidth=2)
+        axes[0].plot(history.history['val_accuracy'], label='Валидация', linewidth=2)
+        axes[0].set_title('Точность обучения', fontsize=14, fontweight='bold')
+        axes[0].set_xlabel('Эпохи', fontsize=12)
+        axes[0].set_ylabel('Точность', fontsize=12)
         axes[0].legend(fontsize=10)
         axes[0].grid(True, alpha=0.3)
 
-        # Loss plot
-        axes[1].plot(history.history['loss'], label='Training', linewidth=2)
-        axes[1].plot(history.history['val_loss'], label='Validation', linewidth=2)
-        axes[1].set_title('Training Loss', fontsize=14, fontweight='bold')
-        axes[1].set_xlabel('Epochs', fontsize=12)
-        axes[1].set_ylabel('Loss', fontsize=12)
+        # График потерь
+        axes[1].plot(history.history['loss'], label='Тренировка', linewidth=2)
+        axes[1].plot(history.history['val_loss'], label='Валидация', linewidth=2)
+        axes[1].set_title('Потери обучения', fontsize=14, fontweight='bold')
+        axes[1].set_xlabel('Эпохи', fontsize=12)
+        axes[1].set_ylabel('Потери', fontsize=12)
         axes[1].legend(fontsize=10)
         axes[1].grid(True, alpha=0.3)
 
@@ -58,52 +58,52 @@ class Visualizer:
         figsize: tuple = (15, 15)
     ) -> float:
         """
-        Plot confusion matrix and calculate average accuracy.
+        Построение матрицы ошибок и вычисление средней точности.
 
         Args:
-            y_true: True labels.
-            y_pred: Predicted labels.
-            class_labels: List of class labels.
-            figsize: Figure size.
+            y_true: Истинные метки.
+            y_pred: Предсказанные метки.
+            class_labels: Список меток классов.
+            figsize: Размер фигуры.
 
         Returns:
-            Average recognition accuracy.
+            Средняя точность распознавания.
         """
         if class_labels is None:
             class_labels = [WORD_DICT[i] for i in range(len(WORD_DICT))]
 
-        # Calculate confusion matrix
+        # Вычисление матрицы ошибок
         cm = confusion_matrix(y_true, y_pred, normalize='true')
         cm = np.around(cm, 2)
 
-        # Create figure
+        # Создание фигуры
         fig, ax = plt.subplots(figsize=figsize)
-        ax.set_title('Confusion Matrix', fontsize=18, fontweight='bold', pad=20)
+        ax.set_title('Матрица ошибок', fontsize=18, fontweight='bold', pad=20)
 
-        # Plot confusion matrix
+        # Построение матрицы ошибок
         disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=class_labels)
         disp.plot(ax=ax, cmap='Blues', values_format='.2f')
 
-        # Customize labels
+        # Настройка меток
         ax.set_xticks(np.arange(len(class_labels)))
         ax.set_xticklabels(class_labels, rotation=45, ha='right')
         ax.set_yticks(np.arange(len(class_labels)))
         ax.set_yticklabels(class_labels)
 
-        # Remove colorbar
+        # Удаление цветовой шкалы
         if ax.images:
             plt.gca().images[-1].colorbar.remove()
 
-        # Add labels
-        ax.set_xlabel('Predicted Classes', fontsize=14, fontweight='bold')
-        ax.set_ylabel('True Classes', fontsize=14, fontweight='bold')
+        # Добавление меток
+        ax.set_xlabel('Предсказанные классы', fontsize=14, fontweight='bold')
+        ax.set_ylabel('Истинные классы', fontsize=14, fontweight='bold')
 
         plt.tight_layout()
         st.pyplot(fig)
 
-        # Calculate average accuracy
+        # Вычисление средней точности
         avg_accuracy = cm.diagonal().mean()
-        st.write(f"**Average Recognition Accuracy: {avg_accuracy * 100:.1f}%**")
+        st.write(f"**Средняя точность распознавания: {avg_accuracy * 100:.1f}%**")
 
         return avg_accuracy
 
@@ -116,19 +116,19 @@ class Visualizer:
         num_samples: int = 10
     ) -> None:
         """
-        Plot sample predictions with true and predicted labels.
+        Построение примеров предсказаний с истинными и предсказанными метками.
 
         Args:
-            x_test: Test images.
-            y_true: True labels.
-            y_pred: Predicted labels.
-            word_dict: Dictionary mapping class indices to letters.
-            num_samples: Number of samples to display.
+            x_test: Тестовые изображения.
+            y_true: Истинные метки.
+            y_pred: Предсказанные метки.
+            word_dict: Словарь соответствия индексов классов и букв.
+            num_samples: Количество примеров для отображения.
         """
-        # Select random samples
+        # Выбор случайных примеров
         indices = np.random.choice(len(x_test), min(num_samples, len(x_test)), replace=False)
 
-        # Calculate grid dimensions
+        # Вычисление размеров сетки
         cols = 5
         rows = (len(indices) + cols - 1) // cols
 
@@ -139,50 +139,50 @@ class Visualizer:
             if idx >= len(axes):
                 break
 
-            # Reshape image
+            # Изменение формы изображения
             img = x_test[sample_idx].reshape(28, 28)
 
-            # Get labels
+            # Получение меток
             true_label = word_dict[int(y_true[sample_idx])]
             pred_label = word_dict[int(y_pred[sample_idx])]
 
-            # Determine color based on correctness
+            # Определение цвета на основе правильности
             is_correct = true_label == pred_label
             color = 'green' if is_correct else 'red'
 
-            # Plot image
+            # Построение изображения
             axes[idx].imshow(img, cmap='gray')
             axes[idx].set_title(
-                f'True: {true_label}\nPred: {pred_label}',
+                f'Истинно: {true_label}\nПредсказано: {pred_label}',
                 color=color,
                 fontsize=10,
                 fontweight='bold'
             )
             axes[idx].axis('off')
 
-        # Hide unused subplots
+        # Скрытие неиспользуемых подграфиков
         for idx in range(len(indices), len(axes)):
             axes[idx].axis('off')
 
-        plt.suptitle('Sample Predictions (Green = Correct, Red = Incorrect)', fontsize=14, fontweight='bold')
+        plt.suptitle('Примеры предсказаний (Зеленый = Правильно, Красный = Неправильно)', fontsize=14, fontweight='bold')
         plt.tight_layout()
         st.pyplot(fig)
 
     def plot_class_distribution(self, y_train: np.ndarray, y_val: np.ndarray, y_test: np.ndarray) -> None:
         """
-        Plot class distribution across train, validation, and test sets.
+        Построение распределения классов по наборам train, validation и test.
 
         Args:
-            y_train: Training labels.
-            y_val: Validation labels.
-            y_test: Test labels.
+            y_train: Тренировочные метки.
+            y_val: Валидационные метки.
+            y_test: Тестовые метки.
         """
         fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
         datasets = [
-            ('Training', y_train),
-            ('Validation', y_val),
-            ('Test', y_test)
+            ('Тренировочный', y_train),
+            ('Валидационный', y_val),
+            ('Тестовый', y_test)
         ]
 
         for idx, (title, labels) in enumerate(datasets):
@@ -190,22 +190,22 @@ class Visualizer:
             letters = [WORD_DICT[int(u)] for u in unique]
 
             axes[idx].bar(letters, counts, color='skyblue', edgecolor='black', alpha=0.7)
-            axes[idx].set_title(f'{title} Set\nTotal: {len(labels)}', fontsize=12, fontweight='bold')
-            axes[idx].set_xlabel('Letters', fontsize=10)
-            axes[idx].set_ylabel('Count', fontsize=10)
+            axes[idx].set_title(f'{title} набор\nВсего: {len(labels)}', fontsize=12, fontweight='bold')
+            axes[idx].set_xlabel('Буквы', fontsize=10)
+            axes[idx].set_ylabel('Количество', fontsize=10)
             axes[idx].tick_params(axis='x', rotation=45)
             axes[idx].grid(True, alpha=0.3, axis='y')
 
-        plt.suptitle('Class Distribution Across Datasets', fontsize=14, fontweight='bold')
+        plt.suptitle('Распределение классов по наборам данных', fontsize=14, fontweight='bold')
         plt.tight_layout()
         st.pyplot(fig)
 
     def plot_accuracy_comparison(self, accuracies: Dict[str, float]) -> None:
         """
-        Plot comparison of different model configurations or training runs.
+        Построение сравнения точности разных конфигураций модели или запусков обучения.
 
         Args:
-            accuracies: Dictionary mapping configuration names to accuracy values.
+            accuracies: Словарь, сопоставляющий названия конфигураций со значениями точности.
         """
         fig, ax = plt.subplots(figsize=(10, 6))
 
@@ -214,7 +214,7 @@ class Visualizer:
 
         bars = ax.bar(configs, acc_values, color='lightcoral', edgecolor='black', alpha=0.7)
 
-        # Add value labels on bars
+        # Добавление значений на столбцы
         for bar, acc in zip(bars, acc_values):
             height = bar.get_height()
             ax.text(
@@ -226,9 +226,9 @@ class Visualizer:
                 fontweight='bold'
             )
 
-        ax.set_title('Model Accuracy Comparison', fontsize=14, fontweight='bold')
-        ax.set_xlabel('Configuration', fontsize=12)
-        ax.set_ylabel('Accuracy', fontsize=12)
+        ax.set_title('Сравнение точности моделей', fontsize=14, fontweight='bold')
+        ax.set_xlabel('Конфигурация', fontsize=12)
+        ax.set_ylabel('Точность', fontsize=12)
         ax.set_ylim(0, 1.0)
         ax.grid(True, alpha=0.3, axis='y')
 
@@ -237,12 +237,12 @@ class Visualizer:
 
     def print_classification_report(self, y_true: np.ndarray, y_pred: np.ndarray) -> None:
         """
-        Print classification report.
+        Вывод отчета классификации.
 
         Args:
-            y_true: True labels.
-            y_pred: Predicted labels.
+            y_true: Истинные метки.
+            y_pred: Предсказанные метки.
         """
         report = classification_report(y_true, y_pred, target_names=[WORD_DICT[i] for i in range(26)])
-        st.text("Classification Report:")
+        st.text("Отчет классификации:")
         st.text(report)
